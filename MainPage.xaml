@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BuyalotAppNew.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Buyalot - Home"
+             BackgroundColor="#0A0A0A">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+              RowSpacing="20"
+              Padding="20">
+
+            <!-- Header -->
+            <Frame Grid.Row="0" 
+                   BackgroundColor="#6B46C1" 
+                   Padding="20" 
+                   HasShadow="True" 
+                   CornerRadius="20"
+                   BorderColor="#6B46C1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🛍️ Buyalot" 
+                           FontSize="32" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center"/>
+                    <Label Text="Premium Shopping Experience" 
+                           FontSize="16" 
+                           TextColor="#E9D8FD" 
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Search Bar -->
+            <Frame Grid.Row="1" 
+                   BackgroundColor="#1A1A1A" 
+                   Padding="15" 
+                   HasShadow="True" 
+                   CornerRadius="25"
+                   BorderColor="#4C51BF">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry x:Name="SearchEntry" 
+                           Grid.Column="0" 
+                           Placeholder="Search products..." 
+                           PlaceholderColor="#9CA3AF"
+                           TextColor="White"
+                           BackgroundColor="Transparent" 
+                           FontSize="16"/>
+                    <Button Grid.Column="1" 
+                            Text="🔍" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#4C51BF" 
+                            FontSize="18" 
+                            FontAttributes="Bold"
+                            Clicked="OnSearchClicked"/>
+                </Grid>
+            </Frame>
+
+            <!-- Categories -->
+            <VerticalStackLayout Grid.Row="2" Spacing="15">
+                <Label Text="📁 Categories" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="White"/>
+
+                <ScrollView Orientation="Horizontal">
+                    <HorizontalStackLayout Spacing="15">
+                        <!-- Category Cards -->
+                        <Frame BackgroundColor="#7E22CE" 
+                               HeightRequest="110" 
+                               WidthRequest="110" 
+                               CornerRadius="20" 
+                               HasShadow="True" 
+                               Padding="0"
+                               BorderColor="#7E22CE">
+                            <VerticalStackLayout HorizontalOptions="Center" 
+                                                 VerticalOptions="Center" 
+                                                 Spacing="8">
+                                <Label Text="📱" 
+                                       FontSize="28" 
+                                       HorizontalOptions="Center"
+                                       TextColor="White"/>
+                                <Label Text="Electronics" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       HorizontalOptions="Center" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnElectronicsTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <Frame BackgroundColor="#4C51BF" 
+                               HeightRequest="110" 
+                               WidthRequest="110" 
+                               CornerRadius="20" 
+                               HasShadow="True" 
+                               Padding="0"
+                               BorderColor="#4C51BF">
+                            <VerticalStackLayout HorizontalOptions="Center" 
+                                                 VerticalOptions="Center" 
+                                                 Spacing="8">
+                                <Label Text="👕" 
+                                       FontSize="28" 
+                                       HorizontalOptions="Center"
+                                       TextColor="White"/>
+                                <Label Text="Fashion" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       HorizontalOptions="Center" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnFashionTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <Frame BackgroundColor="#6B46C1" 
+                               HeightRequest="110" 
+                               WidthRequest="110" 
+                               CornerRadius="20" 
+                               HasShadow="True" 
+                               Padding="0"
+                               BorderColor="#6B46C1">
+                            <VerticalStackLayout HorizontalOptions="Center" 
+                                                 VerticalOptions="Center" 
+                                                 Spacing="8">
+                                <Label Text="🏠" 
+                                       FontSize="28" 
+                                       HorizontalOptions="Center"
+                                       TextColor="White"/>
+                                <Label Text="Home" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       HorizontalOptions="Center" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHomeTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <Frame BackgroundColor="#2D3748" 
+                               HeightRequest="110" 
+                               WidthRequest="110" 
+                               CornerRadius="20" 
+                               HasShadow="True" 
+                               Padding="0"
+                               BorderColor="#4C51BF">
+                            <VerticalStackLayout HorizontalOptions="Center" 
+                                                 VerticalOptions="Center" 
+                                                 Spacing="8">
+                                <Label Text="🛒" 
+                                       FontSize="28" 
+                                       HorizontalOptions="Center"
+                                       TextColor="White"/>
+                                <Label Text="View All" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       HorizontalOptions="Center" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnViewAllTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+
+            <!-- Featured Products -->
+            <VerticalStackLayout Grid.Row="3" Spacing="15">
+                <Label Text="⭐ Featured Products" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="White"/>
+
+                <Grid ColumnDefinitions="*,*" 
+                      ColumnSpacing="15" 
+                      RowDefinitions="Auto,Auto" 
+                      RowSpacing="15">
+
+                    <!-- Product 1 -->
+                    <Frame Grid.Row="0" 
+                           Grid.Column="0" 
+                           BackgroundColor="#1A1A1A" 
+                           Padding="15" 
+                           CornerRadius="20" 
+                           HasShadow="True"
+                           BorderColor="#4C51BF">
+                        <VerticalStackLayout Spacing="12">
+                            <Frame BackgroundColor="#2D3748" 
+                                   CornerRadius="15" 
+                                   Padding="10" 
+                                   HorizontalOptions="Center">
+                                <Image Source="dotnet_bot.png" 
+                                       HeightRequest="70" 
+                                       Aspect="AspectFit" 
+                                       HorizontalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Wireless Headphones" 
+                                   FontSize="14" 
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="$99.99" 
+                                   FontSize="16" 
+                                   TextColor="#4C51BF" 
+                                   FontAttributes="Bold"/>
+                            <Button Text="Add to Cart" 
+                                    BackgroundColor="#6B46C1" 
+                                    TextColor="White" 
+                                    CornerRadius="12" 
+                                    FontAttributes="Bold"
+                                    HeightRequest="40"
+                                    Clicked="OnAddToCartClicked"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Product 2 -->
+                    <Frame Grid.Row="0" 
+                           Grid.Column="1" 
+                           BackgroundColor="#1A1A1A" 
+                           Padding="15" 
+                           CornerRadius="20" 
+                           HasShadow="True"
+                           BorderColor="#6B46C1">
+                        <VerticalStackLayout Spacing="12">
+                            <Frame BackgroundColor="#2D3748" 
+                                   CornerRadius="15" 
+                                   Padding="10" 
+                                   HorizontalOptions="Center">
+                                <Image Source="dotnet_bot.png" 
+                                       HeightRequest="70" 
+                                       Aspect="AspectFit" 
+                                       HorizontalOptions="Center"/>
+                            </Frame>
+                            <Label Text="Smart Watch" 
+                                   FontSize="14" 
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="$199.99" 
+                                   FontSize="16" 
+                                   TextColor="#6B46C1" 
+                                   FontAttributes="Bold"/>
+                            <Button Text="Add to Cart" 
+                                    BackgroundColor="#7E22CE" 
+                                    TextColor="White" 
+                                    CornerRadius="12" 
+                                    FontAttributes="Bold"
+                                    HeightRequest="40"
+                                    Clicked="OnAddToCartClicked"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Quick Actions -->
+            <Grid Grid.Row="4" 
+                  ColumnDefinitions="*,*" 
+                  ColumnSpacing="15">
+                <Button Grid.Column="0" 
+                        Text="📦 View Products" 
+                        BackgroundColor="#7E22CE" 
+                        TextColor="White" 
+                        CornerRadius="15" 
+                        HeightRequest="55" 
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Clicked="OnViewProductsClicked"/>
+                <Button Grid.Column="1" 
+                        Text="🛒 View Cart" 
+                        BackgroundColor="#4C51BF" 
+                        TextColor="White" 
+                        CornerRadius="15" 
+                        HeightRequest="55" 
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Clicked="OnViewCartClicked"/>
+            </Grid>
+
+            <!-- Special Offers -->
+            <Frame Grid.Row="5" 
+                   BackgroundColor="#6B46C1" 
+                   Padding="25" 
+                   CornerRadius="20" 
+                   HasShadow="True"
+                   BorderColor="#7E22CE">
+                <HorizontalStackLayout Spacing="20">
+                    <Label Text="🎁" 
+                           FontSize="36" 
+                           VerticalOptions="Center"/>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Special Offer!" 
+                               FontSize="20" 
+                               TextColor="White" 
+                               FontAttributes="Bold"/>
+                        <Label Text="Get 25% off on your first purchase" 
+                               FontSize="14" 
+                               TextColor="#E9D8FD"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Footer Navigation of the sent back page -->
+            <Frame Grid.Row="6" 
+                   BackgroundColor="#1A1A1A" 
+                   Padding="10" 
+                   CornerRadius="15" 
+                   HasShadow="True">
+                <Grid ColumnDefinitions="*,*,*,*" 
+                      ColumnSpacing="5">
+                    <Button Grid.Column="0" 
+                            Text="🏠 Home" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#4C51BF" 
+                            FontSize="12"
+                            FontAttributes="Bold"/>
+                    <Button Grid.Column="1" 
+                            Text="🔍 Search" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#9CA3AF" 
+                            FontSize="12"/>
+                    <Button Grid.Column="2" 
+                            Text="🛒 Cart" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#9CA3AF" 
+                            FontSize="12"/>
+                    <Button Grid.Column="3" 
+                            Text="👤 Profile" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#9CA3AF" 
+                            FontSize="12"/>
+                </Grid>
+            </Frame>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

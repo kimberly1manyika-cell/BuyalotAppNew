@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BuyalotAppNew.ViewCartPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Shopping Cart"
+             BackgroundColor="#0A0A0A">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#6B46C1"
+               Padding="20"
+               Margin="20,20,20,10"
+               CornerRadius="20"
+               HasShadow="True">
+            <Label Text="🛒 Your Cart"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+        </Frame>
+
+        <!-- Cart Items -->
+        <CollectionView Grid.Row="1"
+                        Margin="20,0,20,10"
+                        x:Name="CartItemsCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="#1A1A1A"
+                           Padding="15"
+                           Margin="5"
+                           CornerRadius="15"
+                           BorderColor="#4C51BF">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                              ColumnSpacing="15"
+                              VerticalOptions="Center">
+
+                            <Image Grid.Column="0"
+                                   Source="dotnet_bot.png"
+                                   HeightRequest="50"
+                                   WidthRequest="50"
+                                   Aspect="AspectFit"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                <Label Text="{Binding Name}"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
+                                <Label Text="{Binding Price}"
+                                       FontSize="12"
+                                       TextColor="#6B46C1"/>
+                            </VerticalStackLayout>
+
+                            <Grid Grid.Column="2" ColumnDefinitions="Auto,Auto,Auto">
+                                <Button Grid.Column="0" Text="-" 
+                                        BackgroundColor="#4C51BF" 
+                                        TextColor="White" 
+                                        WidthRequest="30"
+                                        HeightRequest="30"
+                                        CornerRadius="15"
+                                        FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="{Binding Quantity}"
+                                       TextColor="White" 
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       Margin="10,0"/>
+                                <Button Grid.Column="2" Text="+" 
+                                        BackgroundColor="#6B46C1" 
+                                        TextColor="White" 
+                                        WidthRequest="30"
+                                        HeightRequest="30"
+                                        CornerRadius="15"
+                                        FontAttributes="Bold"/>
+                            </Grid>
+
+                            <Button Grid.Column="3"
+                                    Text="🗑️"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#EF4444"
+                                    FontSize="16"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Checkout Section -->
+        <Frame Grid.Row="2"
+               BackgroundColor="#1A1A1A"
+               Padding="20"
+               Margin="20,10,20,20"
+               CornerRadius="20"
+               BorderColor="#4C51BF">
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="15">
+                <Grid Row="0" ColumnDefinitions="*,*">
+                    <Label Grid.Column="0" Text="Total:" 
+                           FontSize="16" 
+                           TextColor="White" 
+                           FontAttributes="Bold"/>
+                    <Label Grid.Column="1" Text="$0.00" 
+                           FontSize="18" 
+                           TextColor="#6B46C1" 
+                           FontAttributes="Bold"
+                           HorizontalOptions="End"/>
+                </Grid>
+                <Button Grid.Row="1"
+                        Text="Proceed to Checkout"
+                        BackgroundColor="#6B46C1"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Clicked="OnCheckoutClicked"/>
+            </Grid>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

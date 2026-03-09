@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BuyalotAppNew.ProductsListView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="All Products"
+             BackgroundColor="#0A0A0A">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Search Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#1A1A1A"
+               Padding="15"
+               Margin="20,20,20,10"
+               CornerRadius="20"
+               BorderColor="#4C51BF">
+            <Grid ColumnDefinitions="*,Auto">
+                <Entry x:Name="SearchBar"
+                       Grid.Column="0"
+                       Placeholder="Search products..."
+                       PlaceholderColor="#9CA3AF"
+                       TextColor="White"
+                       BackgroundColor="Transparent"/>
+                <Button Grid.Column="1"
+                        Text="🔍"
+                        BackgroundColor="Transparent"
+                        TextColor="#4C51BF"
+                        Clicked="OnSearchClicked"/>
+            </Grid>
+        </Frame>
+
+        <!-- Products Collection -->
+        <CollectionView Grid.Row="1"
+                        Margin="20,0,20,20"
+                        x:Name="ProductsCollection">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="#1A1A1A"
+                           Padding="15"
+                           Margin="5"
+                           CornerRadius="15"
+                           BorderColor="#4C51BF"
+                           HeightRequest="220">
+                        <VerticalStackLayout Spacing="10">
+                            <Frame BackgroundColor="#2D3748"
+                                   CornerRadius="10"
+                                   Padding="8"
+                                   HorizontalOptions="Center">
+                                <Image Source="dotnet_bot.png"
+                                       HeightRequest="60"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"/>
+                            </Frame>
+                            <Label Text="{Binding Name}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   MaxLines="2"/>
+                            <Label Text="{Binding Price}"
+                                   FontSize="14"
+                                   TextColor="#6B46C1"
+                                   FontAttributes="Bold"/>
+                            <Button Text="Add to Cart"
+                                    BackgroundColor="#6B46C1"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    FontSize="11"
+                                    HeightRequest="30"
+                                    Clicked="OnAddToCartClicked"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

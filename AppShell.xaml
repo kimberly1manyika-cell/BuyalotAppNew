@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell x:Class="BuyalotAppNew.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:BuyalotAppNew"
+       Title="BuyalotAppNew"
+       BackgroundColor="#0A0A0A">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style x:Key="BaseStyle" TargetType="Element">
+                <Setter Property="Shell.BackgroundColor" Value="#1A1A1A" />
+                <Setter Property="Shell.ForegroundColor" Value="White" />
+                <Setter Property="Shell.TitleColor" Value="White" />
+                <Setter Property="Shell.DisabledColor" Value="#4B5563" />
+                <Setter Property="Shell.UnselectedColor" Value="#9CA3AF" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="#1A1A1A" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="#6B46C1" />
+                <Setter Property="Shell.TabBarUnselectedColor" Value="#9CA3AF" />
+                <Setter Property="Shell.TabBarTitleColor" Value="#6B46C1" />
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <TabBar>
+        <Tab Title="Home" Icon="🏠">
+            <ShellContent Route="MainPage" ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+        <Tab Title="Products" Icon="📦">
+            <ShellContent Route="ProductsList" ContentTemplate="{DataTemplate local:ProductsListView}" />
+        </Tab>
+        <Tab Title="Cart" Icon="🛒">
+            <ShellContent Route="Cart" ContentTemplate="{DataTemplate local:ViewCartPage}" />
+        </Tab>
+        <Tab Title="Profile" Icon="👤">
+            <ShellContent Route="Profile" ContentTemplate="{DataTemplate local:LoginPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>
